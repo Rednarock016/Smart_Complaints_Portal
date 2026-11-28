@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Complaint Box</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page wide">
+        <header class="header">
+            <div>
+                <h1>Smart Complaint Box</h1>
+                <p class="subtitle">Describe your issue to the HR assistant, then raise a prioritized ticket.</p>
+            </div>
+            <nav class="tabs" aria-label="Views">
+                <button id="tab-chat" type="button" class="tab active">Chat</button>
+                <button id="tab-dash" type="button" class="tab">Dashboard</button>
+            </nav>
+        </header>
+
+        <section id="chat-view" class="view">
+            <div class="field-row">
+                <label for="name-input">Your Name</label>
+                <input id="name-input" type="text" placeholder="Your name (optional — defaults to Anonymous)">
+            </div>
+
+            <div id="messages" class="chat-box" aria-live="polite">
+                <div class="msg bot">Hi, I'm the HR assistant. Tell me what happened, where, and when—then click Raise Ticket once we have the details.</div>
+            </div>
+
+            <div class="composer">
+                <input id="msg-input" type="text" placeholder="Describe your complaint..." autocomplete="off">
+                <button id="send-btn" type="button" class="btn primary">Send</button>
+                <button id="ticket-btn" type="button" class="btn accent">Raise Ticket</button>
+            </div>
+        </section>
+
+        <section id="dash-view" class="view" hidden>
+            <div class="stats">
+                <div class="stat">Total<b id="stat-total">0</b></div>
+                <div class="stat">Open<b id="stat-open">0</b></div>
+                <div class="stat critical">Urgent<b id="stat-urgent">0</b></div>
+                <div class="stat high">High<b id="stat-high">0</b></div>
+                <div class="stat medium">Medium<b id="stat-medium">0</b></div>
+                <div class="stat low">Low<b id="stat-low">0</b></div>
+            </div>
+
+            <div class="toolbar">
+                <label>
+                    Severity
+                    <select id="filter-severity">
+                        <option value="">All severities</option>
+                        <option value="critical">Critical</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </label>
+                <label>
+                    Status
+                    <select id="filter-status">
+                        <option value="">All statuses</option>
+                        <option value="open">Open</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="resolved">Resolved</option>
+                    </select>
+                </label>
+                <button id="refresh-btn" type="button" class="btn">Refresh</button>
+            </div>
+
+            <div id="ticket-list" class="ticket-list"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
